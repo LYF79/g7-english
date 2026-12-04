@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>國一上第三次段考｜英聽特訓 (U5-U6)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+      touch-action: manipulation;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header h1 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+    .countdown-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .speed-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 10px auto 0;
+      font-size: 0.8rem;
+      max-width: 720px;
+    }
+    .speed-btn {
+      border: 1px solid rgba(255,255,255,0.4);
+      background: transparent;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .container { padding: 14px; max-width: 720px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .progress-wrap {
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      background: var(--success);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .task-item:last-child { border-bottom: none; }
+    .task-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); }
+    .unit-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    /* 盲聽閃卡 */
+    .flashcard {
+      text-align: center;
+      padding: 26px 16px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 2px solid var(--primary-light);
+      margin-bottom: 12px;
+    }
+    .audio-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 1.7rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .audio-circle:active { transform: scale(0.95); }
+    .word-en { font-size: 1.6rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
+    .word-zh { font-size: 1.15rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+    .word-ex { font-size: 0.92rem; color: var(--muted); line-height: 1.45; }
+    .hidden-blur { filter: blur(7px); user-select: none; -webkit-user-select: none; transition: filter 0.2s; }
+    .btn-row { display: flex; gap: 10px; }
+    .btn {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-success { background: #dcfce7; color: var(--success); }
+    /* 聽力選擇題 */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      margin-bottom: 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-option.correct { background: #dcfce7; border-color: var(--success); color: var(--success); }
+    .quiz-option.wrong { background: #fee2e2; border-color: var(--danger); color: var(--danger); }
+    /* 聽句重組 */
+    .word-bank, .answer-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 52px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .word-chip {
+      padding: 9px 14px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .answer-box .word-chip { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+    /* 底部導覽列（針對 iPad / iPhone 觸控優化） */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 999;
+      padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+    }
+    .nav-item {
+      flex: 1;
+      padding: 12px 4px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-height: 56px;
+    }
+    .nav-item span { pointer-events: none; }
+    .nav-item.active { color: var(--primary); font-weight: 700; }
+    .nav-icon { font-size: 1.25rem; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .badge-weak {
+      background: #fef3c7;
+      color: var(--warning);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1>🎧 國一第三次段考英聽特訓</h1>
+    <span class="countdown-badge" id="countdownText">距離 1/15 還有 -- 天</span>
+  </div>
+  <div class="speed-bar">
+    <span>語速：</span>
+    <button type="button" class="speed-btn" data-rate="0.75">0.75x 慢速</button>
+    <button type="button" class="speed-btn active" data-rate="1.0">1.0x 標準</button>
+    <button type="button" class="speed-btn" data-rate="1.25">1.25x 挑戰</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 頁面 1：進度排程 -->
+  <div id="page-plan" class="page active">
+    <div class="card">
+      <div class="card-title">
+        <span id="phaseTitle">📅 目前階段進度</span>
+        <span id="masteryStat" style="color:var(--primary); font-size:0.85rem;">0 / 0 已精熟</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" id="masteryBar" style="width:0%"></div></div>
+      <p id="phaseDesc" style="font-size:0.88rem; color:var(--muted); margin:6px 0 0;"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>⏱️ 今日 15 分鐘英聽任務</span>
+        <button type="button" id="resetTasksBtn" style="border:none;background:none;color:var(--primary);font-size:0.82rem;cursor:pointer;">重設今日</button>
+      </div>
+      <div id="dailyTaskList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📌 佳音翰林七上 U5–U6 聽力必考陷阱</span></div>
+      <ul style="margin:0; padding-left:18px; font-size:0.9rem; line-height:1.65; color:#334155;">
+        <li><strong>序數尾音與重音</strong>：<code>13th (thirteenth)</code> 與 <code>30th (thirtieth)</code> 聽力極易混淆，請用 0.75x 辨別重音位置。</li>
+        <li><strong>時間介系詞</strong>：純月份用 <code>in</code> (in January)，有幾號則改用 <code>on</code> (on January 15th)。</li>
+        <li><strong>There is / are 連音</strong>：<code>There's a...</code> 與 <code>There are some...</code>，注意名詞字尾 <code>-s</code> 複數音。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 頁面 2：盲聽單字卡 -->
+  <div id="page-cards" class="page">
+    <div class="unit-tabs" id="cardFilterTabs">
+      <button type="button" class="pill-btn active" data-filter="ALL">全部</button>
+      <button type="button" class="pill-btn" data-filter="U5">U5 日期月份</button>
+      <button type="button" class="pill-btn" data-filter="U6">U6 動物句型</button>
+      <button type="button" class="pill-btn" data-filter="WEAK">⭐ 弱點字</button>
+    </div>
+
+    <div class="flashcard">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span id="cardUnitTag" style="font-size:0.8rem; color:var(--muted); font-weight:700;">U5</span>
+        <span id="cardWeakBadge" class="badge-weak" style="display:none;">需加強</span>
+        <span id="cardIndexText" style="font-size:0.8rem; color:var(--muted);">1 / 10</span>
+      </div>
+      <button type="button" class="audio-circle" id="playCardBtn" title="播放單字">🔊</button>
+      <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">先聽發音，再點擊下方模糊區揭曉拼字與中文</div>
+      
+      <div id="cardContent" class="hidden-blur" style="cursor:pointer;">
+        <div class="word-en" id="cardEn">January</div>
+        <div class="word-zh" id="cardZh">一月</div>
+        <div class="word-ex" id="cardEx">New Year's Day is in January.</div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button type="button" class="btn btn-outline" id="playExBtn" style="width:100%; padding:9px; font-size:0.88rem;">🗣️ 只聽例句發音</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-danger" id="markUnknownBtn">😵 沒聽出來 (加入弱點)</button>
+      <button type="button" class="btn btn-success" id="markKnownBtn">✅ 聽懂了 (下一張)</button>
+    </div>
+  </div>
+
+  <!-- 頁面 3：盲聽測驗 -->
+  <div id="page-quiz" class="page">
+    <div class="unit-tabs">
+      <button type="button" class="pill-btn active" id="mode-choice">👂 聽音選義</button>
+      <button type="button" class="pill-btn" id="mode-scramble">🧩 聽句重組</button>
+    </div>
+
+    <!-- 模式 A：聽音選義 -->
+    <div id="quiz-choice-box" class="card">
+      <div style="text-align:center; margin-bottom:14px;">
+        <button type="button" class="audio-circle" id="playQuizBtn">🔊</button>
+        <div style="font-size:0.88rem; color:var(--muted);">點擊喇叭聽英文，選出正確中文意思</div>
+      </div>
+      <div id="choiceOptions"></div>
+      <div id="choiceFeedback" style="margin-top:10px; font-weight:700; text-align:center;"></div>
+      <button type="button" class="btn btn-primary" id="nextChoiceBtn" style="width:100%; margin-top:10px; display:none;">下一題 ➔</button>
+    </div>
+
+    <!-- 模式 B：聽句重組 -->
+    <div id="quiz-scramble-box" class="card" style="display:none;">
+      <div style="text-align:center; margin-bottom:12px;">
+        <button type="button" class="audio-circle" id="playScrambleBtn">🔊</button>
+        <div id="scrambleHint" style="font-size:0.88rem; color:var(--muted);">聽完整句子，依序點擊下方單字排成正確句子</div>
+      </div>
+      <div class="answer-box" id="answerBox"></div>
+      <div class="word-bank" id="wordBank"></div>
+      <div id="scrambleFeedback" style="margin-bottom:10px; font-weight:700; text-align:center;"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" id="clearScrambleBtn">清除重排</button>
+        <button type="button" class="btn btn-primary" id="checkScrambleBtn">檢查答案</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <button type="button" class="nav-item active" data-target="plan">
+    <span class="nav-icon">📅</span><span>進度排程</span>
+  </button>
+  <button type="button" class="nav-item" data-target="cards">
+    <span class="nav-icon">🎧</span><span>盲聽閃卡</span>
+  </button>
+  <button type="button" class="nav-item" data-target="quiz">
+    <span class="nav-icon">✍️</span><span>英聽實戰</span>
+  </button>
+</nav>
+
+<script>
+const CURRICULUM_DATA = [
+  { id: "u5_01", unit: "U5", en: "January", zh: "一月", ex: "My birthday is in January.", exZh: "我的生日在一月。" },
+  { id: "u5_02", unit: "U5", en: "February", zh: "二月", ex: "Chinese New Year is often in February.", exZh: "農曆新年通常在二月。" },
+  { id: "u5_03", unit: "U5", en: "August", zh: "八月", ex: "Father's Day in Taiwan is on August eighth.", exZh: "台灣的父親節在八月八日。" },
+  { id: "u5_04", unit: "U5", en: "September", zh: "九月", ex: "Teacher's Day is on September twenty-eighth.", exZh: "教師節在九月二十八日。" },
+  { id: "u5_05", unit: "U5", en: "October", zh: "十月", ex: "Double Tenth Day is on October tenth.", exZh: "雙十節在十月十日。" },
+  { id: "u5_06", unit: "U5", en: "November", zh: "十一月", ex: "Thanksgiving is on the fourth Thursday of November.", exZh: "感恩節在十一月的第四個星期四。" },
+  { id: "u5_07", unit: "U5", en: "December", zh: "十二月", ex: "Christmas is on December twenty-fifth.", exZh: "聖誕節在十二月二十五日。" },
+  { id: "u5_08", unit: "U5", en: "thirteenth", zh: "第十三（序數）", ex: "Today is May thirteenth.", exZh: "今天是五月十三日。" },
+  { id: "u5_09", unit: "U5", en: "thirtieth", zh: "第三十（序數）", ex: "His birthday is on June thirtieth.", exZh: "他的生日在六月三十日。" },
+  { id: "u5_10", unit: "U5", en: "date", zh: "日期", ex: "What is the date today?", exZh: "今天是幾月幾號？" },
+  { id: "u5_11", unit: "U5", en: "month", zh: "月份", ex: "There are twelve months in a year.", exZh: "一年有十二個月。" },
+  { id: "u5_12", unit: "U5", en: "holiday", zh: "假日；節日", ex: "Mother's Day is an important holiday.", exZh: "母親節是一個重要的節日。" },
+  { id: "u6_01", unit: "U6", en: "elephant", zh: "大象", ex: "There are some elephants over there.", exZh: "那邊有一些大象。" },
+  { id: "u6_02", unit: "U6", en: "zebra", zh: "斑馬", ex: "Are there any zebras in the zoo?", exZh: "動物園裡有任何斑馬嗎？" },
+  { id: "u6_03", unit: "U6", en: "lion", zh: "獅子", ex: "Look! There is a big lion under the tree.", exZh: "看！樹下有一隻大獅子。" },
+  { id: "u6_04", unit: "U6", en: "tiger", zh: "老虎", ex: "There aren't any tigers here.", exZh: "這裡沒有任何老虎。" },
+  { id: "u6_05", unit: "U6", en: "monkey", zh: "猴子", ex: "The monkeys are jumping in the trees.", exZh: "猴子們正在樹上跳躍。" },
+  { id: "u6_06", unit: "U6", en: "bear", zh: "熊", ex: "There are two brown bears near the river.", exZh: "河邊有兩隻棕熊。" },
+  { id: "u6_07", unit: "U6", en: "hippo", zh: "河馬", ex: "The hippo is playing in the water.", exZh: "河馬正在水裡玩。" },
+  { id: "u6_08", unit: "U6", en: "kangaroo", zh: "袋鼠", ex: "Kangaroos are from Australia.", exZh: "袋鼠來自澳洲。" },
+  { id: "u6_09", unit: "U6", en: "healthy", zh: "健康的", ex: "The animals in this park are very healthy.", exZh: "這座園區裡的動物都很健康。" },
+  { id: "u6_10", unit: "U6", en: "clean", zh: "乾淨的", ex: "The water in the pond is clean.", exZh: "池塘裡的水很乾淨。" },
+  { id: "u6_11", unit: "U6", en: "over there", zh: "在那邊", ex: "Who is the boy over there?", exZh: "在那邊的那個男孩是誰？" },
+  { id: "u6_12", unit: "U6", en: "any", zh: "任何（用於疑問與否定句）", ex: "Are there any koalas in the tree?", exZh: "樹上有任何無尾熊嗎？" }
+];
+
+const DAILY_TASKS_TEMPLATE = [
+  { id: "t1", text: "盲聽閃卡 10 個單字（先聽再翻牌）" },
+  { id: "t2", text: "聽音選義測驗答對 8 題以上" },
+  { id: "t3", text: "聽句重組完成 3 句課文句型" },
+  { id: "t4", text: "用 1.25x 語速重聽今日弱點單字" }
+];
+
+let speechRate = 1.0;
+let filteredList = [...CURRICULUM_DATA];
+let cardIdx = 0;
+
+let state = { mastered: [], weak: [], tasksDone: [], lastDate: new Date().toDateString() };
+try {
+  const saved = JSON.parse(localStorage.getItem('g7_exam3_state'));
+  if (saved) state = saved;
+} catch (e) {}
+
+if (state.lastDate !== new Date().toDateString()) {
+  state.tasksDone = [];
+  state.lastDate = new Date().toDateString();
+  saveState();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('g7_exam3_state', JSON.stringify(state));
+  } catch (e) {}
+  updateDashboard();
+}
+
+function initSchedule() {
+  const now = new Date();
+  const targetExam = new Date(now.getFullYear() + (now.getMonth() >= 8 ? 1 : 0), 0, 15);
+  const diffDays = Math.max(0, Math.ceil((targetExam - now) / (1000 * 60 * 60 * 24)));
+  document.getElementById('countdownText').innerText = `距離 1/15 還有 ${diffDays} 天`;
+
+  let phase = "", desc = "";
+  if (diffDays > 28) {
+    phase = "第一階段：Unit 5 月份與序數聽力建構";
+    desc = "重點：熟悉 12 個月份發音與 1st~31st 序數連音，每天 15 分鐘建立語感。";
+  } else if (diffDays > 14) {
+    phase = "第二階段：Unit 6 動物與 There is/are 句型";
+    desc = "重點：聽辨單複數名詞尾音 (-s) 與疑問句 Are there any... 語調。";
+  } else if (diffDays > 7) {
+    phase = "第三階段：U5 + U6 混合盲聽與文法整合";
+    desc = "重點：交替練習日期介系詞 (in/on) 與存在句型，開始嘗試 1.25x 語速。";
+  } else {
+    phase = "第四階段：段考倒數衝刺（弱點字清零）";
+    desc = "重點：專攻「⭐ 弱點字」分類，確保考前所有易混淆發音 100% 聽懂。";
+  }
+  document.getElementById('phaseTitle').innerText = phase;
+  document.getElementById('phaseDesc').innerText = desc;
+}
+
+function updateDashboard() {
+  const total = CURRICULUM_DATA.length;
+  const done = state.mastered.length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('masteryStat').innerText = `${done} / ${total} 已精熟 (${pct}%)`;
+  document.getElementById('masteryBar').style.width = `${pct}%`;
+
+  const listEl = document.getElementById('dailyTaskList');
+  listEl.innerHTML = DAILY_TASKS_TEMPLATE.map(t => {
+    const checked = state.tasksDone.includes(t.id) ? 'checked' : '';
+    return `
+      <label class="task-item">
+        <input type="checkbox" data-task-id="${t.id}" ${checked}>
+        <span>${t.text}</span>
+      </label>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', (e) => {
+      const id = e.target.getAttribute('data-task-id');
+      if (state.tasksDone.includes(id)) state.tasksDone = state.tasksDone.filter(x => x !== id);
+      else state.tasksDone.push(id);
+      saveState();
+    });
+  });
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = speechRate;
+  window.speechSynthesis.speak(utter);
+}
+
+// 導覽列事件綁定
+document.querySelectorAll('#bottomNav .nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-target');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(`page-${target}`).classList.add('active');
+    document.querySelectorAll('#bottomNav .nav-item').forEach(n => n.classList.remove('active'));
+    btn.classList.add('active');
+    if (target === 'quiz') generateChoiceQuiz();
+  });
+});
+
+// 語速切換
+document.querySelectorAll('.speed-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    speechRate = parseFloat(btn.getAttribute('data-rate'));
+    document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+document.getElementById('resetTasksBtn').addEventListener('click', () => {
+  state.tasksDone = [];
+  saveState();
+});
+
+// 閃卡邏輯
+document.querySelectorAll('#cardFilterTabs .pill-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const type = btn.getAttribute('data-filter');
+    document.querySelectorAll('#cardFilterTabs .pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    if (type === 'ALL') filteredList = [...CURRICULUM_DATA];
+    else if (type === 'WEAK') {
+      filteredList = CURRICULUM_DATA.filter(x => state.weak.includes(x.id));
+      if (filteredList.length === 0) {
+        alert('目前沒有弱點單字！繼續保持！');
+        filteredList = [...CURRICULUM_DATA];
+      }
+    } else {
+      filteredList = CURRICULUM_DATA.filter(x => x.unit === type);
+    }
+    cardIdx = 0;
+    renderCard();
+  });
+});
+
+function renderCard() {
+  const item = filteredList[cardIdx];
+  document.getElementById('cardUnitTag').innerText = item.unit;
+  document.getElementById('cardIndexText').innerText = `${cardIdx + 1} / ${filteredList.length}`;
+  document.getElementById('cardEn').innerText = item.en;
+  document.getElementById('cardZh').innerText = item.zh;
+  document.getElementById('cardEx').innerHTML = `${item.ex}<br><span style="color:#94a3b8">${item.exZh}</span>`;
+  document.getElementById('cardWeakBadge').style.display = state.weak.includes(item.id) ? 'inline-block' : 'none';
+  document.getElementById('cardContent').classList.add('hidden-blur');
+}
+
+document.getElementById('playCardBtn').addEventListener('click', () => speak(filteredList[cardIdx].en));
+document.getElementById('playExBtn').addEventListener('click', () => speak(filteredList[cardIdx].ex));
+document.getElementById('cardContent').addEventListener('click', () => {
+  document.getElementById('cardContent').classList.remove('hidden-blur');
+});
+
+function handleMarkCard(known) {
+  const item = filteredList[cardIdx];
+  if (known) {
+    if (!state.mastered.includes(item.id)) state.mastered.push(item.id);
+    state.weak = state.weak.filter(id => id !== item.id);
+  } else {
+    if (!state.weak.includes(item.id)) state.weak.push(item.id);
+    state.mastered = state.mastered.filter(id => id !== item.id);
+  }
+  saveState();
+  cardIdx = (cardIdx + 1) % filteredList.length;
+  renderCard();
+  speak(filteredList[cardIdx].en);
+}
+
+document.getElementById('markUnknownBtn').addEventListener('click', () => handleMarkCard(false));
+document.getElementById('markKnownBtn').addEventListener('click', () => handleMarkCard(true));
+
+// 測驗邏輯
+let currentQuizItem = null;
+document.getElementById('mode-choice').addEventListener('click', () => switchQuizMode('choice'));
+document.getElementById('mode-scramble').addEventListener('click', () => switchQuizMode('scramble'));
+
+function switchQuizMode(mode) {
+  document.getElementById('mode-choice').classList.toggle('active', mode === 'choice');
+  document.getElementById('mode-scramble').classList.toggle('active', mode === 'scramble');
+  document.getElementById('quiz-choice-box').style.display = mode === 'choice' ? 'block' : 'none';
+  document.getElementById('quiz-scramble-box').style.display = mode === 'scramble' ? 'block' : 'none';
+  if (mode === 'choice') generateChoiceQuiz();
+  else generateScrambleQuiz();
+}
+
+function generateChoiceQuiz() {
+  document.getElementById('choiceFeedback').innerText = '';
+  document.getElementById('nextChoiceBtn').style.display = 'none';
+  const pool = [...CURRICULUM_DATA].sort(() => Math.random() - 0.5);
+  currentQuizItem = pool[0];
+  const options = pool.slice(0, 4).sort(() => Math.random() - 0.5);
+
+  const box = document.getElementById('choiceOptions');
+  box.innerHTML = options.map(opt => `
+    <button type="button" class="quiz-option" data-opt-id="${opt.id}">${opt.zh}</button>
+  `).join('');
+
+  box.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const selectedId = btn.getAttribute('data-opt-id');
+      box.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+      if (selectedId === currentQuizItem.id) {
+        btn.classList.add('correct');
+        document.getElementById('choiceFeedback').innerHTML = `<span style="color:var(--success)">⭕ 答對！${currentQuizItem.en} (${currentQuizItem.zh})</span>`;
+      } else {
+        btn.classList.add('wrong');
+        document.getElementById('choiceFeedback').innerHTML = `<span style="color:var(--danger)">❌ 正解是：${currentQuizItem.en} (${currentQuizItem.zh})</span>`;
+        if (!state.weak.includes(currentQuizItem.id)) {
+          state.weak.push(currentQuizItem.id);
+          saveState();
+        }
+      }
+      document.getElementById('nextChoiceBtn').style.display = 'block';
+    });
+  });
+  speak(currentQuizItem.en);
+}
+
+document.getElementById('playQuizBtn').addEventListener('click', () => { if (currentQuizItem) speak(currentQuizItem.en); });
+document.getElementById('nextChoiceBtn').addEventListener('click', generateChoiceQuiz);
+
+// 聽句重組
+let scrambleTarget = null, selectedWords = [], bankWords = [];
+
+function generateScrambleQuiz() {
+  document.getElementById('scrambleFeedback').innerText = '';
+  scrambleTarget = CURRICULUM_DATA[Math.floor(Math.random() * CURRICULUM_DATA.length)];
+  const cleanTokens = scrambleTarget.ex.replace(/[.?!]/g, '').split(' ');
+  bankWords = cleanTokens.map((w, i) => ({ id: i, text: w })).sort(() => Math.random() - 0.5);
+  selectedWords = [];
+  renderScrambleUI();
+  speak(scrambleTarget.ex);
+}
+
+function renderScrambleUI() {
+  const ansBox = document.getElementById('answerBox');
+  const bankBox = document.getElementById('wordBank');
+  ansBox.innerHTML = selectedWords.map((w, idx) => `<span class="word-chip" data-idx="${idx}">${w.text}</span>`).join('');
+  bankBox.innerHTML = bankWords.map((w, idx) => `<span class="word-chip" data-idx="${idx}">${w.text}</span>`).join('');
+
+  ansBox.querySelectorAll('.word-chip').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.getAttribute('data-idx'));
+      bankWords.push(selectedWords[idx]);
+      selectedWords.splice(idx, 1);
+      renderScrambleUI();
+    });
+  });
+
+  bankBox.querySelectorAll('.word-chip').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.getAttribute('data-idx'));
+      selectedWords.push(bankWords[idx]);
+      bankWords.splice(idx, 1);
+      renderScrambleUI();
+    });
+  });
+}
+
+document.getElementById('playScrambleBtn').addEventListener('click', () => { if (scrambleTarget) speak(scrambleTarget.ex); });
+document.getElementById('clearScrambleBtn').addEventListener('click', () => {
+  bankWords = [...bankWords, ...selectedWords].sort(() => Math.random() - 0.5);
+  selectedWords = [];
+  renderScrambleUI();
+});
+document.getElementById('checkScrambleBtn').addEventListener('click', () => {
+  const userStr = selectedWords.map(w => w.text).join(' ');
+  const targetStr = scrambleTarget.ex.replace(/[.?!]/g, '');
+  if (userStr === targetStr) {
+    document.getElementById('scrambleFeedback').innerHTML = `<span style="color:var(--success)">🎉 完全正確！${scrambleTarget.exZh}</span>`;
+    setTimeout(generateScrambleQuiz, 1600);
+  } else {
+    document.getElementById('scrambleFeedback').innerHTML = `<span style="color:var(--danger)">再聽一次語序喔！提示：${scrambleTarget.exZh}</span>`;
+    speak(scrambleTarget.ex);
+  }
+});
+
+initSchedule();
+updateDashboard();
+renderCard();
+</script>
+</body>
+</html>
