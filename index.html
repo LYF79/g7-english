@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>國一上第三次段考｜英聽特訓 (U5-U6)</title>
+  <title>國一上第三次段考｜英聽特訓 (U5-U6 完整版)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -25,7 +25,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 90px;
+      padding-bottom: 92px;
       touch-action: manipulation;
     }
     header {
@@ -44,7 +44,7 @@
       max-width: 720px;
       margin: 0 auto;
     }
-    header h1 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+    header h1 { margin: 0; font-size: 1.08rem; font-weight: 700; }
     .countdown-badge {
       background: rgba(255,255,255,0.2);
       padding: 4px 10px;
@@ -115,17 +115,19 @@
     .task-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); }
     .unit-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
     .pill-btn {
       flex: 1;
-      padding: 10px;
+      min-width: 72px;
+      padding: 9px 6px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
     .pill-btn.active {
@@ -136,7 +138,7 @@
     /* 盲聽閃卡 */
     .flashcard {
       text-align: center;
-      padding: 26px 16px;
+      padding: 24px 16px;
       border-radius: 16px;
       background: linear-gradient(145deg, #ffffff, #f8fafc);
       border: 2px solid var(--primary-light);
@@ -158,8 +160,8 @@
       margin-bottom: 12px;
     }
     .audio-circle:active { transform: scale(0.95); }
-    .word-en { font-size: 1.6rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
-    .word-zh { font-size: 1.15rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+    .word-en { font-size: 1.55rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
+    .word-zh { font-size: 1.12rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
     .word-ex { font-size: 0.92rem; color: var(--muted); line-height: 1.45; }
     .hidden-blur { filter: blur(7px); user-select: none; -webkit-user-select: none; transition: filter 0.2s; }
     .btn-row { display: flex; gap: 10px; }
@@ -168,7 +170,7 @@
       padding: 13px;
       border: none;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -214,7 +216,46 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.05);
     }
     .answer-box .word-chip { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
-    /* 底部導覽列（針對 iPad / iPhone 觸控優化） */
+    /* 字表總覽 */
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .vocab-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+    .vocab-row:last-child { border-bottom: none; }
+    .mini-audio-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .star-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .star-btn.weak { background: #fef3c7; border-color: var(--warning); }
+    /* 底部導覽列 */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -229,9 +270,9 @@
     }
     .nav-item {
       flex: 1;
-      padding: 12px 4px;
+      padding: 10px 2px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--muted);
       background: none;
       border: none;
@@ -239,12 +280,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       min-height: 56px;
     }
     .nav-item span { pointer-events: none; }
     .nav-item.active { color: var(--primary); font-weight: 700; }
-    .nav-icon { font-size: 1.25rem; }
+    .nav-icon { font-size: 1.2rem; }
     .page { display: none; }
     .page.active { display: block; }
     .badge-weak {
@@ -255,13 +296,21 @@
       border-radius: 6px;
       font-weight: 700;
     }
+    .tag-unit {
+      font-size: 0.72rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
 
 <header>
   <div class="header-top">
-    <h1>🎧 國一第三次段考英聽特訓</h1>
+    <h1>🎧 國一第三次段考英聽 (U5-U6)</h1>
     <span class="countdown-badge" id="countdownText">距離 1/15 還有 -- 天</span>
   </div>
   <div class="speed-bar">
@@ -278,7 +327,7 @@
     <div class="card">
       <div class="card-title">
         <span id="phaseTitle">📅 目前階段進度</span>
-        <span id="masteryStat" style="color:var(--primary); font-size:0.85rem;">0 / 0 已精熟</span>
+        <span id="masteryStat" style="color:var(--primary); font-size:0.85rem;">0 / 76 已精熟</span>
       </div>
       <div class="progress-wrap"><div class="progress-fill" id="masteryBar" style="width:0%"></div></div>
       <p id="phaseDesc" style="font-size:0.88rem; color:var(--muted); margin:6px 0 0;"></p>
@@ -293,11 +342,12 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>📌 佳音翰林七上 U5–U6 聽力必考陷阱</span></div>
+      <div class="card-title"><span>📌 佳音翰林七上 U5–U6 段考高頻考點</span></div>
       <ul style="margin:0; padding-left:18px; font-size:0.9rem; line-height:1.65; color:#334155;">
-        <li><strong>序數尾音與重音</strong>：<code>13th (thirteenth)</code> 與 <code>30th (thirtieth)</code> 聽力極易混淆，請用 0.75x 辨別重音位置。</li>
-        <li><strong>時間介系詞</strong>：純月份用 <code>in</code> (in January)，有幾號則改用 <code>on</code> (on January 15th)。</li>
-        <li><strong>There is / are 連音</strong>：<code>There's a...</code> 與 <code>There are some...</code>，注意名詞字尾 <code>-s</code> 複數音。</li>
+        <li><strong>序數不規則拼字與發音</strong>：<code>fifth (5th)</code>、<code>eighth (8th)</code>、<code>ninth (9th)</code>、<code>twelfth (12th)</code>、<code>twentieth (20th)</code>。</li>
+        <li><strong>易混淆數字聽辨</strong>：<code>thirteenth (13th)</code> 重音在後，<code>thirtieth (30th)</code> 重音在前。</li>
+        <li><strong>時間介系詞</strong>：只有月份或年份用 <code>in</code> (in October)，明確日期用 <code>on</code> (on October 10th)。</li>
+        <li><strong>There is / are 句型</strong>：肯定句用 <code>some</code>，否定與疑問句改用 <code>any</code>（如 <em>Are there any zebras?</em>）。</li>
       </ul>
     </div>
   </div>
@@ -305,7 +355,7 @@
   <!-- 頁面 2：盲聽單字卡 -->
   <div id="page-cards" class="page">
     <div class="unit-tabs" id="cardFilterTabs">
-      <button type="button" class="pill-btn active" data-filter="ALL">全部</button>
+      <button type="button" class="pill-btn active" data-filter="ALL">全部 (76)</button>
       <button type="button" class="pill-btn" data-filter="U5">U5 日期月份</button>
       <button type="button" class="pill-btn" data-filter="U6">U6 動物句型</button>
       <button type="button" class="pill-btn" data-filter="WEAK">⭐ 弱點字</button>
@@ -315,7 +365,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <span id="cardUnitTag" style="font-size:0.8rem; color:var(--muted); font-weight:700;">U5</span>
         <span id="cardWeakBadge" class="badge-weak" style="display:none;">需加強</span>
-        <span id="cardIndexText" style="font-size:0.8rem; color:var(--muted);">1 / 10</span>
+        <span id="cardIndexText" style="font-size:0.8rem; color:var(--muted);">1 / 76</span>
       </div>
       <button type="button" class="audio-circle" id="playCardBtn" title="播放單字">🔊</button>
       <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">先聽發音，再點擊下方模糊區揭曉拼字與中文</div>
@@ -323,7 +373,7 @@
       <div id="cardContent" class="hidden-blur" style="cursor:pointer;">
         <div class="word-en" id="cardEn">January</div>
         <div class="word-zh" id="cardZh">一月</div>
-        <div class="word-ex" id="cardEx">New Year's Day is in January.</div>
+        <div class="word-ex" id="cardEx">My birthday is in January.</div>
       </div>
 
       <div style="margin-top:14px;">
@@ -344,7 +394,6 @@
       <button type="button" class="pill-btn" id="mode-scramble">🧩 聽句重組</button>
     </div>
 
-    <!-- 模式 A：聽音選義 -->
     <div id="quiz-choice-box" class="card">
       <div style="text-align:center; margin-bottom:14px;">
         <button type="button" class="audio-circle" id="playQuizBtn">🔊</button>
@@ -355,7 +404,6 @@
       <button type="button" class="btn btn-primary" id="nextChoiceBtn" style="width:100%; margin-top:10px; display:none;">下一題 ➔</button>
     </div>
 
-    <!-- 模式 B：聽句重組 -->
     <div id="quiz-scramble-box" class="card" style="display:none;">
       <div style="text-align:center; margin-bottom:12px;">
         <button type="button" class="audio-circle" id="playScrambleBtn">🔊</button>
@@ -370,6 +418,20 @@
       </div>
     </div>
   </div>
+
+  <!-- 頁面 4：完整字表總覽 -->
+  <div id="page-list" class="page">
+    <div class="card">
+      <input type="text" class="search-input" id="vocabSearch" placeholder="搜尋英文單字或中文意思..." />
+      <div class="unit-tabs" id="listFilterTabs">
+        <button type="button" class="pill-btn active" data-lfilter="ALL">全部 (76)</button>
+        <button type="button" class="pill-btn" data-lfilter="U5">Unit 5 (42)</button>
+        <button type="button" class="pill-btn" data-lfilter="U6">Unit 6 (34)</button>
+        <button type="button" class="pill-btn" data-lfilter="WEAK">⭐ 弱點</button>
+      </div>
+      <div id="vocabListContainer"></div>
+    </div>
+  </div>
 </div>
 
 <nav class="bottom-nav" id="bottomNav">
@@ -382,39 +444,100 @@
   <button type="button" class="nav-item" data-target="quiz">
     <span class="nav-icon">✍️</span><span>英聽實戰</span>
   </button>
+  <button type="button" class="nav-item" data-target="list">
+    <span class="nav-icon">📚</span><span>字表總覽</span>
+  </button>
 </nav>
 
 <script>
+// ==========================================
+// 佳音翰林七上 Unit 5 & Unit 6 完整單字與片語資料庫 (共 76 筆)
+// ==========================================
 const CURRICULUM_DATA = [
-  { id: "u5_01", unit: "U5", en: "January", zh: "一月", ex: "My birthday is in January.", exZh: "我的生日在一月。" },
+  // --- Unit 5: What's the Date? (42筆) ---
+  { id: "u5_01", unit: "U5", en: "January", zh: "一月", ex: "New Year's Day is in January.", exZh: "元旦在一月。" },
   { id: "u5_02", unit: "U5", en: "February", zh: "二月", ex: "Chinese New Year is often in February.", exZh: "農曆新年通常在二月。" },
-  { id: "u5_03", unit: "U5", en: "August", zh: "八月", ex: "Father's Day in Taiwan is on August eighth.", exZh: "台灣的父親節在八月八日。" },
-  { id: "u5_04", unit: "U5", en: "September", zh: "九月", ex: "Teacher's Day is on September twenty-eighth.", exZh: "教師節在九月二十八日。" },
-  { id: "u5_05", unit: "U5", en: "October", zh: "十月", ex: "Double Tenth Day is on October tenth.", exZh: "雙十節在十月十日。" },
-  { id: "u5_06", unit: "U5", en: "November", zh: "十一月", ex: "Thanksgiving is on the fourth Thursday of November.", exZh: "感恩節在十一月的第四個星期四。" },
-  { id: "u5_07", unit: "U5", en: "December", zh: "十二月", ex: "Christmas is on December twenty-fifth.", exZh: "聖誕節在十二月二十五日。" },
-  { id: "u5_08", unit: "U5", en: "thirteenth", zh: "第十三（序數）", ex: "Today is May thirteenth.", exZh: "今天是五月十三日。" },
-  { id: "u5_09", unit: "U5", en: "thirtieth", zh: "第三十（序數）", ex: "His birthday is on June thirtieth.", exZh: "他的生日在六月三十日。" },
-  { id: "u5_10", unit: "U5", en: "date", zh: "日期", ex: "What is the date today?", exZh: "今天是幾月幾號？" },
-  { id: "u5_11", unit: "U5", en: "month", zh: "月份", ex: "There are twelve months in a year.", exZh: "一年有十二個月。" },
-  { id: "u5_12", unit: "U5", en: "holiday", zh: "假日；節日", ex: "Mother's Day is an important holiday.", exZh: "母親節是一個重要的節日。" },
+  { id: "u5_03", unit: "U5", en: "March", zh: "三月", ex: "The weather is warm in March.", exZh: "三月的天氣很溫暖。" },
+  { id: "u5_04", unit: "U5", en: "April", zh: "四月", ex: "Children's Day is on April fourth.", exZh: "兒童節在四月四日。" },
+  { id: "u5_05", unit: "U5", en: "May", zh: "五月", ex: "Mother's Day is on the second Sunday of May.", exZh: "母親節在五月的第二個星期日。" },
+  { id: "u5_06", unit: "U5", en: "June", zh: "六月", ex: "Summer vacation starts at the end of June.", exZh: "暑假在六月底開始。" },
+  { id: "u5_07", unit: "U5", en: "July", zh: "七月", ex: "It is very hot in July.", exZh: "七月天氣非常炎熱。" },
+  { id: "u5_08", unit: "U5", en: "August", zh: "八月", ex: "Father's Day in Taiwan is on August eighth.", exZh: "台灣的父親節在八月八日。" },
+  { id: "u5_09", unit: "U5", en: "September", zh: "九月", ex: "Teacher's Day is on September twenty-eighth.", exZh: "教師節在九月二十八日。" },
+  { id: "u5_10", unit: "U5", en: "October", zh: "十月", ex: "Double Tenth Day is on October tenth.", exZh: "雙十節在十月十日。" },
+  { id: "u5_11", unit: "U5", en: "November", zh: "十一月", ex: "Thanksgiving is on the fourth Thursday of November.", exZh: "感恩節在十一月的第四個星期四。" },
+  { id: "u5_12", unit: "U5", en: "December", zh: "十二月", ex: "Christmas is on December twenty-fifth.", exZh: "聖誕節在十二月二十五日。" },
+  { id: "u5_13", unit: "U5", en: "first", zh: "第一（1st）", ex: "January first is New Year's Day.", exZh: "一月一日是元旦。" },
+  { id: "u5_14", unit: "U5", en: "second", zh: "第二（2nd）", ex: "This is my second visit to Taipei.", exZh: "這是我第二次造訪台北。" },
+  { id: "u5_15", unit: "U5", en: "third", zh: "第三（3rd）", ex: "Our classroom is on the third floor.", exZh: "我們的教室在三樓。" },
+  { id: "u5_16", unit: "U5", en: "fourth", zh: "第四（4th）", ex: "Today is July fourth.", exZh: "今天是七月四日。" },
+  { id: "u5_17", unit: "U5", en: "fifth", zh: "第五（5th，注意拼法）", ex: "My birthday is on May fifth.", exZh: "我的生日在五月五日。" },
+  { id: "u5_18", unit: "U5", en: "eighth", zh: "第八（8th，注意只有一個t）", ex: "August eighth is Father's Day.", exZh: "八月八日是父親節。" },
+  { id: "u5_19", unit: "U5", en: "ninth", zh: "第九（9th，去e加th）", ex: "She is in the ninth grade.", exZh: "她就讀九年級。" },
+  { id: "u5_20", unit: "U5", en: "twelfth", zh: "第十二（12th，ve改f加th）", ex: "December is the twelfth month of the year.", exZh: "十二月是一年中的第十二個月。" },
+  { id: "u5_21", unit: "U5", en: "thirteenth", zh: "第十三（13th，重音在後）", ex: "Friday the thirteenth is an unlucky day for some people.", exZh: "十三號星期五對某些人來說是不吉利的日子。" },
+  { id: "u5_22", unit: "U5", en: "fifteenth", zh: "第十五（15th）", ex: "The party is on October fifteenth.", exZh: "派對在十月十五日。" },
+  { id: "u5_23", unit: "U5", en: "twentieth", zh: "第二十（20th，y改ie加th）", ex: "Today is my twentieth birthday.", exZh: "今天是我二十歲生日。" },
+  { id: "u5_24", unit: "U5", en: "twenty-first", zh: "第二十一（21st）", ex: "We live in the twenty-first century.", exZh: "我們生活在二十一世紀。" },
+  { id: "u5_25", unit: "U5", en: "thirtieth", zh: "第三十（30th，重音在前）", ex: "His birthday is on June thirtieth.", exZh: "他的生日在六月三十日。" },
+  { id: "u5_26", unit: "U5", en: "thirty-first", zh: "第三十一（31st）", ex: "Halloween is on October thirty-first.", exZh: "萬聖節在十月三十一日。" },
+  { id: "u5_27", unit: "U5", en: "date", zh: "日期；約會", ex: "What is the date today?", exZh: "今天是幾月幾號？" },
+  { id: "u5_28", unit: "U5", en: "month", zh: "月份", ex: "There are twelve months in a year.", exZh: "一年有十二個月。" },
+  { id: "u5_29", unit: "U5", en: "holiday", zh: "假日；節日", ex: "Thanksgiving is a big holiday in the US.", exZh: "感恩節在美國是一個重要節日。" },
+  { id: "u5_30", unit: "U5", en: "Thanksgiving", zh: "感恩節", ex: "People eat turkey on Thanksgiving.", exZh: "人們在感恩節吃火雞。" },
+  { id: "u5_31", unit: "U5", en: "Christmas", zh: "聖誕節", ex: "Merry Christmas to you and your family!", exZh: "祝你和你的家人聖誕快樂！" },
+  { id: "u5_32", unit: "U5", en: "before", zh: "在……之前", ex: "Wash your hands before dinner.", exZh: "晚餐前要洗手。" },
+  { id: "u5_33", unit: "U5", en: "after", zh: "在……之後", ex: "Let's play basketball after school.", exZh: "放學後我們一起打籃球吧。" },
+  { id: "u5_34", unit: "U5", en: "around", zh: "大約；在……周圍", ex: "The movie starts at around seven.", exZh: "電影大約在七點開始。" },
+  { id: "u5_35", unit: "U5", en: "during", zh: "在……期間", ex: "We have a lot of fun during the holidays.", exZh: "我們在假期期間玩得很開心。" },
+  { id: "u5_36", unit: "U5", en: "important", zh: "重要的", ex: "English is an important subject.", exZh: "英文是一個重要的科目。" },
+  { id: "u5_37", unit: "U5", en: "also", zh: "也（放句中）", ex: "She is also a good singer.", exZh: "她也是一位好歌手。" },
+  { id: "u5_38", unit: "U5", en: "early", zh: "早的；提早地", ex: "He gets up early every morning.", exZh: "他每天早上都很早起床。" },
+  { id: "u5_39", unit: "U5", en: "lucky", zh: "幸運的", ex: "You are a very lucky boy.", exZh: "你是個非常幸運的男孩。" },
+  { id: "u5_40", unit: "U5", en: "take a look", zh: "看一看（片語）", ex: "Come and take a look at this picture.", exZh: "過來看一看這張照片。" },
+  { id: "u5_41", unit: "U5", en: "give thanks", zh: "表達感謝（片語）", ex: "We give thanks for our food and family.", exZh: "我們為食物與家人獻上感謝。" },
+  { id: "u5_42", unit: "U5", en: "on time", zh: "準時（片語）", ex: "Please come to school on time.", exZh: "請準時到校。" },
+
+  // --- Unit 6: There Are Some Elephants over There (34筆) ---
   { id: "u6_01", unit: "U6", en: "elephant", zh: "大象", ex: "There are some elephants over there.", exZh: "那邊有一些大象。" },
   { id: "u6_02", unit: "U6", en: "zebra", zh: "斑馬", ex: "Are there any zebras in the zoo?", exZh: "動物園裡有任何斑馬嗎？" },
   { id: "u6_03", unit: "U6", en: "lion", zh: "獅子", ex: "Look! There is a big lion under the tree.", exZh: "看！樹下有一隻大獅子。" },
   { id: "u6_04", unit: "U6", en: "tiger", zh: "老虎", ex: "There aren't any tigers here.", exZh: "這裡沒有任何老虎。" },
   { id: "u6_05", unit: "U6", en: "monkey", zh: "猴子", ex: "The monkeys are jumping in the trees.", exZh: "猴子們正在樹上跳躍。" },
   { id: "u6_06", unit: "U6", en: "bear", zh: "熊", ex: "There are two brown bears near the river.", exZh: "河邊有兩隻棕熊。" },
-  { id: "u6_07", unit: "U6", en: "hippo", zh: "河馬", ex: "The hippo is playing in the water.", exZh: "河馬正在水裡玩。" },
+  { id: "u6_07", unit: "U6", en: "hippo", zh: "河馬", ex: "The hippo is swimming in the water.", exZh: "河馬正在水裡游泳。" },
   { id: "u6_08", unit: "U6", en: "kangaroo", zh: "袋鼠", ex: "Kangaroos are from Australia.", exZh: "袋鼠來自澳洲。" },
-  { id: "u6_09", unit: "U6", en: "healthy", zh: "健康的", ex: "The animals in this park are very healthy.", exZh: "這座園區裡的動物都很健康。" },
-  { id: "u6_10", unit: "U6", en: "clean", zh: "乾淨的", ex: "The water in the pond is clean.", exZh: "池塘裡的水很乾淨。" },
-  { id: "u6_11", unit: "U6", en: "over there", zh: "在那邊", ex: "Who is the boy over there?", exZh: "在那邊的那個男孩是誰？" },
-  { id: "u6_12", unit: "U6", en: "any", zh: "任何（用於疑問與否定句）", ex: "Are there any koalas in the tree?", exZh: "樹上有任何無尾熊嗎？" }
+  { id: "u6_09", unit: "U6", en: "koala", zh: "無尾熊", ex: "There are three cute koalas in the tree.", exZh: "樹上有三隻可愛的無尾熊。" },
+  { id: "u6_10", unit: "U6", en: "fox", zh: "狐狸（複數 foxes）", ex: "There are two red foxes behind the rock.", exZh: "石頭後面有兩隻紅狐狸。" },
+  { id: "u6_11", unit: "U6", en: "horse", zh: "馬", ex: "My uncle has three horses on his farm.", exZh: "我叔叔在他的農場養了三匹馬。" },
+  { id: "u6_12", unit: "U6", en: "sheep", zh: "綿羊（單複數同形）", ex: "There are many white sheep on the hill.", exZh: "山丘上有許多白綿羊。" },
+  { id: "u6_13", unit: "U6", en: "rabbit", zh: "兔子", ex: "There is a white rabbit in the box.", exZh: "盒子裡有一隻白兔。" },
+  { id: "u6_14", unit: "U6", en: "bug", zh: "蟲子", ex: "Look! There is a bug on your desk.", exZh: "看！你的書桌上有一隻蟲。" },
+  { id: "u6_15", unit: "U6", en: "rat", zh: "老鼠（大老鼠）", ex: "There aren't any rats in the kitchen.", exZh: "廚房裡沒有任何老鼠。" },
+  { id: "u6_16", unit: "U6", en: "healthy", zh: "健康的", ex: "The animals in this park are very healthy.", exZh: "這座園區裡的動物都很健康。" },
+  { id: "u6_17", unit: "U6", en: "sick", zh: "生病的", ex: "The little dog is sick today.", exZh: "這隻小狗今天生病了。" },
+  { id: "u6_18", unit: "U6", en: "clean", zh: "乾淨的；清理", ex: "The water in the pond is very clean.", exZh: "池塘裡的水非常乾淨。" },
+  { id: "u6_19", unit: "U6", en: "dirty", zh: "髒的", ex: "Your shoes are dirty. Clean them up.", exZh: "你的鞋子髒了，把它們清乾淨。" },
+  { id: "u6_20", unit: "U6", en: "full", zh: "飽的；滿的", ex: "I am full. I cannot eat any more.", exZh: "我飽了，我吃不下了。" },
+  { id: "u6_21", unit: "U6", en: "hungry", zh: "飢餓的", ex: "The lions are hungry now.", exZh: "獅子們現在餓了。" },
+  { id: "u6_22", unit: "U6", en: "some", zh: "一些（用於肯定句）", ex: "There are some birds in the tree.", exZh: "樹上有一些鳥。" },
+  { id: "u6_23", unit: "U6", en: "any", zh: "任何（用於疑問與否定句）", ex: "Are there any apples on the table?", exZh: "桌子上有任何蘋果嗎？" },
+  { id: "u6_24", unit: "U6", en: "over there", zh: "在那邊（片語）", ex: "Who is the girl over there?", exZh: "在那邊的那個女孩是誰？" },
+  { id: "u6_25", unit: "U6", en: "a lot of", zh: "許多的（= lots of，片語）", ex: "There are a lot of people at the zoo.", exZh: "動物園裡有許多人。" },
+  { id: "u6_26", unit: "U6", en: "in front of", zh: "在……前面（外部，片語）", ex: "There is a bus stop in front of the school.", exZh: "學校前面有一個公車站。" },
+  { id: "u6_27", unit: "U6", en: "next to", zh: "在……旁邊（片語）", ex: "The bookstore is next to the bank.", exZh: "書店在銀行旁邊。" },
+  { id: "u6_28", unit: "U6", en: "pond", zh: "池塘", ex: "There are some fish in the pond.", exZh: "池塘裡有一些魚。" },
+  { id: "u6_29", unit: "U6", en: "grass", zh: "草地（不可數名詞）", ex: "Don't walk on the grass.", exZh: "請勿踐踏草地。" },
+  { id: "u6_30", unit: "U6", en: "world", zh: "世界", ex: "There are many different animals in the world.", exZh: "世界上有許多不同的動物。" },
+  { id: "u6_31", unit: "U6", en: "example", zh: "例子（for example 例如）", ex: "I like big animals, for example, elephants and bears.", exZh: "我喜歡大型動物，例如大象和熊。" },
+  { id: "u6_32", unit: "U6", en: "help", zh: "幫忙（help... with...）", ex: "Can you help me with my English?", exZh: "你能幫我學英文嗎？" },
+  { id: "u6_33", unit: "U6", en: "take care of", zh: "照顧（片語）", ex: "Zookeepers take care of the animals every day.", exZh: "動物園管理員每天照顧這些動物。" },
+  { id: "u6_34", unit: "U6", en: "clean up", zh: "清理乾淨（片語）", ex: "Let's clean up the classroom together.", exZh: "我們一起把教室打掃乾淨吧。" }
 ];
 
 const DAILY_TASKS_TEMPLATE = [
-  { id: "t1", text: "盲聽閃卡 10 個單字（先聽再翻牌）" },
-  { id: "t2", text: "聽音選義測驗答對 8 題以上" },
+  { id: "t1", text: "盲聽閃卡 12 個單字（先聽發音再翻牌）" },
+  { id: "t2", text: "聽音選義測驗答對 10 題以上" },
   { id: "t3", text: "聽句重組完成 3 句課文句型" },
   { id: "t4", text: "用 1.25x 語速重聽今日弱點單字" }
 ];
@@ -425,7 +548,7 @@ let cardIdx = 0;
 
 let state = { mastered: [], weak: [], tasksDone: [], lastDate: new Date().toDateString() };
 try {
-  const saved = JSON.parse(localStorage.getItem('g7_exam3_state'));
+  const saved = JSON.parse(localStorage.getItem('g7_exam3_state_v2'));
   if (saved) state = saved;
 } catch (e) {}
 
@@ -436,9 +559,7 @@ if (state.lastDate !== new Date().toDateString()) {
 }
 
 function saveState() {
-  try {
-    localStorage.setItem('g7_exam3_state', JSON.stringify(state));
-  } catch (e) {}
+  try { localStorage.setItem('g7_exam3_state_v2', JSON.stringify(state)); } catch (e) {}
   updateDashboard();
 }
 
@@ -451,7 +572,7 @@ function initSchedule() {
   let phase = "", desc = "";
   if (diffDays > 28) {
     phase = "第一階段：Unit 5 月份與序數聽力建構";
-    desc = "重點：熟悉 12 個月份發音與 1st~31st 序數連音，每天 15 分鐘建立語感。";
+    desc = "重點：每天聽熟 12 個月份與序數尾音（fifth / eighth / twelfth / thirteenth / thirtieth）。";
   } else if (diffDays > 14) {
     phase = "第二階段：Unit 6 動物與 There is/are 句型";
     desc = "重點：聽辨單複數名詞尾音 (-s) 與疑問句 Are there any... 語調。";
@@ -503,7 +624,7 @@ function speak(text) {
   window.speechSynthesis.speak(utter);
 }
 
-// 導覽列事件綁定
+// 導覽列切換
 document.querySelectorAll('#bottomNav .nav-item').forEach(btn => {
   btn.addEventListener('click', () => {
     const target = btn.getAttribute('data-target');
@@ -512,10 +633,11 @@ document.querySelectorAll('#bottomNav .nav-item').forEach(btn => {
     document.querySelectorAll('#bottomNav .nav-item').forEach(n => n.classList.remove('active'));
     btn.classList.add('active');
     if (target === 'quiz') generateChoiceQuiz();
+    if (target === 'list') renderFullVocabList();
   });
 });
 
-// 語速切換
+// 語速控制
 document.querySelectorAll('.speed-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     speechRate = parseFloat(btn.getAttribute('data-rate'));
@@ -529,7 +651,7 @@ document.getElementById('resetTasksBtn').addEventListener('click', () => {
   saveState();
 });
 
-// 閃卡邏輯
+// 盲聽閃卡
 document.querySelectorAll('#cardFilterTabs .pill-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const type = btn.getAttribute('data-filter');
@@ -586,7 +708,7 @@ function handleMarkCard(known) {
 document.getElementById('markUnknownBtn').addEventListener('click', () => handleMarkCard(false));
 document.getElementById('markKnownBtn').addEventListener('click', () => handleMarkCard(true));
 
-// 測驗邏輯
+// 聽力測驗
 let currentQuizItem = null;
 document.getElementById('mode-choice').addEventListener('click', () => switchQuizMode('choice'));
 document.getElementById('mode-scramble').addEventListener('click', () => switchQuizMode('scramble'));
@@ -691,6 +813,61 @@ document.getElementById('checkScrambleBtn').addEventListener('click', () => {
     speak(scrambleTarget.ex);
   }
 });
+
+// 完整字表總覽
+let currentListFilter = 'ALL';
+document.querySelectorAll('#listFilterTabs .pill-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentListFilter = btn.getAttribute('data-lfilter');
+    document.querySelectorAll('#listFilterTabs .pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderFullVocabList();
+  });
+});
+document.getElementById('vocabSearch').addEventListener('input', renderFullVocabList);
+
+function renderFullVocabList() {
+  const kw = document.getElementById('vocabSearch').value.trim().toLowerCase();
+  const container = document.getElementById('vocabListContainer');
+  const items = CURRICULUM_DATA.filter(item => {
+    if (currentListFilter === 'U5' && item.unit !== 'U5') return false;
+    if (currentListFilter === 'U6' && item.unit !== 'U6') return false;
+    if (currentListFilter === 'WEAK' && !state.weak.includes(item.id)) return false;
+    if (kw && !item.en.toLowerCase().includes(kw) && !item.zh.includes(kw)) return false;
+    return true;
+  });
+
+  container.innerHTML = items.map(item => {
+    const isWeak = state.weak.includes(item.id);
+    return `
+      <div class="vocab-row">
+        <div style="flex:1;">
+          <div>
+            <span class="tag-unit">${item.unit}</span>
+            <strong style="font-size:1.02rem; margin-left:4px;">${item.en}</strong>
+            <span style="color:var(--muted); font-size:0.92rem;"> — ${item.zh}</span>
+          </div>
+          <div style="font-size:0.82rem; color:#64748b; margin-top:3px;">${item.ex}</div>
+        </div>
+        <button type="button" class="mini-audio-btn" data-speak="${item.en.replace(/"/g, '&quot;')}">🔊</button>
+        <button type="button" class="star-btn ${isWeak ? 'weak' : ''}" data-toggle-weak="${item.id}">${isWeak ? '⭐' : '☆'}</button>
+      </div>
+    `;
+  }).join('') || '<div style="text-align:center;color:var(--muted);padding:20px;">找不到符合的單字</div>';
+
+  container.querySelectorAll('.mini-audio-btn').forEach(btn => {
+    btn.addEventListener('click', () => speak(btn.getAttribute('data-speak')));
+  });
+  container.querySelectorAll('.star-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-toggle-weak');
+      if (state.weak.includes(id)) state.weak = state.weak.filter(x => x !== id);
+      else state.weak.push(id);
+      saveState();
+      renderFullVocabList();
+    });
+  });
+}
 
 initSchedule();
 updateDashboard();
